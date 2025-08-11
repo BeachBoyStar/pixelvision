@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelVision Pro - Professional ASCII Art Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎥</text></svg>">
+</head>
+<body>
+    <!-- Header Bar -->
+    <header class="header-bar">
+        <div class="header-content">
+            <div class="brand">
+                <span class="brand-icon">🎥</span>
+                <h1 class="brand-title">PixelVision Pro</h1>
+                <span class="version-badge">v2.0</span>
+            </div>
+            <div class="header-actions">
+                <button id="fullscreenBtn" class="header-btn" title="Toggle Fullscreen">
+                    <span class="icon">⛶</span>
+                </button>
+                <button id="themeBtn" class="header-btn" title="Toggle Theme">
+                    <span class="icon">🌙</span>
+                </button>
+                <button id="settingsBtn" class="header-btn" title="Advanced Settings">
+                    <span class="icon">⚙️</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Application Layout -->
+    <div class="app-container">
+        <!-- Left Sidebar - Controls -->
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <!-- Camera Controls -->
+                <section class="control-section">
+                    <h3 class="section-title">
+                        <span class="section-icon">📹</span>
+                        Camera Control
+                    </h3>
+                    <div class="camera-controls">
+                        <button id="startBtn" class="btn btn-primary">
+                            <span class="btn-icon">▶️</span>
+                            Start Camera
+                        </button>
+                        <button id="stopBtn" class="btn btn-secondary" disabled>
+                            <span class="btn-icon">⏹️</span>
+                            Stop Camera
+                        </button>
+                        <button id="captureBtn" class="btn btn-accent" disabled>
+                            <span class="btn-icon">📸</span>
+                            Capture Frame
+                        </button>
+                    </div>
+                    <div class="camera-status" id="cameraStatus">
+                        <span class="status-indicator offline"></span>
+                        <span class="status-text">Camera Offline</span>
+                    </div>
+                </section>
+
+                <!-- Rendering Settings -->
+                <section class="control-section">
+                    <h3 class="section-title">
+                        <span class="section-icon">🎨</span>
+                        Rendering
+                    </h3>
+                    
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span class="label-icon">⚡</span>
+                            Resolution Quality
+                        </label>
+                        <div class="slider-control">
+                            <input type="range" id="densitySlider" min="1" max="10" value="5" class="slider">
+                            <div class="slider-track"></div>
+                            <span class="slider-value" id="densityValue">5</span>
+                        </div>
+                        <div class="quality-presets">
+                            <button class="preset-btn" data-density="3">Low</button>
+                            <button class="preset-btn active" data-density="5">Medium</button>
+                            <button class="preset-btn" data-density="8">High</button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span class="label-icon">�</span>
+                            Character Size
+                        </label>
+                        <div class="slider-control">
+                            <input type="range" id="sizeSlider" min="4" max="24" value="10" class="slider">
+                            <div class="slider-track"></div>
+                            <span class="slider-value" id="sizeValue">10px</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span class="label-icon">🎭</span>
+                            Character Set
+                        </label>
+                        <select id="charsetSelect" class="dropdown">
+                            <option value="default">Default ( .:-=+*#%@)</option>
+                            <option value="simple">Simple ( .-+*#)</option>
+                            <option value="detailed">Detailed ( .'`^",:;Il!i><~+_-?][}{1)(|\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$)</option>
+                            <option value="blocks">Blocks (░▒▓█)</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- Visual Effects -->
+                <section class="control-section">
+                    <h3 class="section-title">
+                        <span class="section-icon">✨</span>
+                        Visual Effects
+                    </h3>
+                    
+                    <div class="toggle-group">
+                        <div class="toggle-control">
+                            <input type="checkbox" id="colorModeCheck" class="toggle-input" checked>
+                            <label for="colorModeCheck" class="toggle-label">
+                                <span class="toggle-switch"></span>
+                                <span class="toggle-text">
+                                    <span class="label-icon">🌈</span>
+                                    Color Mode
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-control">
+                            <input type="checkbox" id="invertCheck" class="toggle-input">
+                            <label for="invertCheck" class="toggle-label">
+                                <span class="toggle-switch"></span>
+                                <span class="toggle-text">
+                                    <span class="label-icon">🔄</span>
+                                    Invert Colors
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-control">
+                            <input type="checkbox" id="mirrorCheck" class="toggle-input">
+                            <label for="mirrorCheck" class="toggle-label">
+                                <span class="toggle-switch"></span>
+                                <span class="toggle-text">
+                                    <span class="label-icon">🪞</span>
+                                    Mirror Mode
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Performance Monitor -->
+                <section class="control-section">
+                    <h3 class="section-title">
+                        <span class="section-icon">📊</span>
+                        Performance
+                    </h3>
+                    <div class="performance-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">FPS:</span>
+                            <span class="stat-value" id="fpsCounter">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Resolution:</span>
+                            <span class="stat-value" id="resolutionDisplay">0x0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Characters:</span>
+                            <span class="stat-value" id="charCount">0</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Workspace Tabs -->
+            <div class="workspace-tabs">
+                <button class="tab-btn active" data-tab="live">
+                    <span class="tab-icon">📺</span>
+                    Live View
+                </button>
+                <button class="tab-btn" data-tab="gallery">
+                    <span class="tab-icon">🖼️</span>
+                    Gallery
+                </button>
+                <button class="tab-btn" data-tab="export">
+                    <span class="tab-icon">💾</span>
+                    Export
+                </button>
+            </div>
+
+            <!-- Live View Tab -->
+            <div class="tab-content active" id="liveTab">
+                <div class="video-workspace">
+                    <!-- Camera Preview -->
+                    <div class="preview-panel">
+                        <div class="panel-header">
+                            <h3 class="panel-title">
+                                <span class="panel-icon">📹</span>
+                                Camera Feed
+                            </h3>
+                            <div class="panel-controls">
+                                <button class="panel-btn" id="zoomFitBtn" title="Fit to Panel">⟷</button>
+                                <button class="panel-btn" id="zoomActualBtn" title="Actual Size">1:1</button>
+                            </div>
+                        </div>
+                        <div class="panel-content">
+                            <div class="video-container">
+                                <video id="video" autoplay muted playsinline></video>
+                                <div class="video-overlay">
+                                    <div class="recording-indicator" id="recordingIndicator">
+                                        <span class="rec-dot"></span>
+                                        <span class="rec-text">LIVE</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ASCII Output -->
+                    <div class="output-panel">
+                        <div class="panel-header">
+                            <h3 class="panel-title">
+                                <span class="panel-icon">🎨</span>
+                                ASCII Art Output
+                            </h3>
+                            <div class="panel-controls">
+                                <button class="panel-btn" id="copyBtn" title="Copy to Clipboard">📋</button>
+                                <button class="panel-btn" id="downloadBtn" title="Download as Text">⬇️</button>
+                                <button class="panel-btn" id="shareBtn" title="Share">🔗</button>
+                            </div>
+                        </div>
+                        <div class="panel-content">
+                            <div class="ascii-container">
+                                <canvas id="canvas" style="display: none;"></canvas>
+                                <pre id="ascii-output" class="ascii-display"></pre>
+                                <div class="ascii-placeholder">
+                                    <div class="placeholder-content">
+                                        <span class="placeholder-icon">🎥</span>
+                                        <h4>Start Your Camera</h4>
+                                        <p>Click "Start Camera" to begin creating ASCII art</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gallery Tab -->
+            <div class="tab-content" id="galleryTab">
+                <div class="gallery-container">
+                    <div class="gallery-header">
+                        <h3>Captured Frames</h3>
+                        <button class="btn btn-outline" id="clearGalleryBtn">Clear All</button>
+                    </div>
+                    <div class="gallery-grid" id="galleryGrid">
+                        <div class="gallery-placeholder">
+                            <span class="placeholder-icon">📸</span>
+                            <p>No captures yet. Use the capture button to save frames!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export Tab -->
+            <div class="tab-content" id="exportTab">
+                <div class="export-container">
+                    <div class="export-options">
+                        <h3>Export Options</h3>
+                        <div class="export-formats">
+                            <button class="format-btn" data-format="txt">
+                                <span class="format-icon">📄</span>
+                                <span class="format-name">Text File</span>
+                                <span class="format-desc">.txt</span>
+                            </button>
+                            <button class="format-btn" data-format="html">
+                                <span class="format-icon">🌐</span>
+                                <span class="format-name">HTML</span>
+                                <span class="format-desc">.html</span>
+                            </button>
+                            <button class="format-btn" data-format="svg">
+                                <span class="format-icon">🎨</span>
+                                <span class="format-name">SVG</span>
+                                <span class="format-desc">.svg</span>
+                            </button>
+                            <button class="format-btn" data-format="gif">
+                                <span class="format-icon">🎞️</span>
+                                <span class="format-name">Animated GIF</span>
+                                <span class="format-desc">.gif</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Advanced Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Advanced Settings</h3>
+                <button class="modal-close" id="closeSettings">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-tabs">
+                    <button class="settings-tab-btn active" data-settings-tab="camera">Camera</button>
+                    <button class="settings-tab-btn" data-settings-tab="rendering">Rendering</button>
+                    <button class="settings-tab-btn" data-settings-tab="export">Export</button>
+                </div>
+                <div class="settings-content">
+                    <!-- Camera Settings -->
+                    <div class="settings-tab-content active" id="cameraSettings">
+                        <div class="setting-group">
+                            <label>Camera Resolution</label>
+                            <select id="cameraResolution">
+                                <option value="640x480">640 × 480</option>
+                                <option value="1280x720" selected>1280 × 720 (HD)</option>
+                                <option value="1920x1080">1920 × 1080 (Full HD)</option>
+                            </select>
+                        </div>
+                        <div class="setting-group">
+                            <label>Frame Rate</label>
+                            <select id="frameRate">
+                                <option value="15">15 FPS</option>
+                                <option value="30" selected>30 FPS</option>
+                                <option value="60">60 FPS</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- Rendering Settings -->
+                    <div class="settings-tab-content" id="renderingSettings">
+                        <div class="setting-group">
+                            <label>Brightness Adjustment</label>
+                            <input type="range" id="brightnessSlider" min="-50" max="50" value="0">
+                        </div>
+                        <div class="setting-group">
+                            <label>Contrast Adjustment</label>
+                            <input type="range" id="contrastSlider" min="0" max="200" value="100">
+                        </div>
+                    </div>
+                    <!-- Export Settings -->
+                    <div class="settings-tab-content" id="exportSettings">
+                        <div class="setting-group">
+                            <label>Background Color</label>
+                            <input type="color" id="bgColorPicker" value="#000000">
+                        </div>
+                        <div class="setting-group">
+                            <label>Text Color</label>
+                            <input type="color" id="textColorPicker" value="#00ff00">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Bar -->
+    <footer class="status-bar">
+        <div class="status-left">
+            <span class="status-item">Ready</span>
+            <span class="status-separator">|</span>
+            <span class="status-item" id="connectionStatus">Offline</span>
+        </div>
+        <div class="status-right">
+            <span class="status-item">Press F for fullscreen</span>
+            <span class="status-separator">|</span>
+            <span class="status-item">Made with ❤️</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
